@@ -40,15 +40,26 @@ public class CsvImportService
     /// </summary>
     public async Task<ImportResult> ImportAsync(string filePath)
     {
-        var result = new ImportResult();
-
         if (!File.Exists(filePath))
         {
             var msg = $"CSV file not found: {filePath}";
             await _log.LogErrorAsync(msg);
-            result.Errors.Add(msg);
-            return result;
+            return new ImportResult { Errors = { msg } };
         }
+
+        await using var stream = File.OpenRead(filePath);
+        return await ImportAsync(stream, filePath);
+    }
+
+    /// <summary>
+    /// Reads CSV content from <paramref name="csvStream"/> (an uploaded file, for example),
+    /// validates each row, and upserts into the Account table.
+    /// <paramref name="sourceName"/> is used only in log messages.
+    /// </summary>
+    public async Task<ImportResult> ImportAsync(Stream csvStream, string sourceName)
+    {
+        var result = new ImportResult();
+        var filePath = sourceName;
 
         List<CsvAccountRecord> records;
 
@@ -63,7 +74,7 @@ public class CsvImportService
                 BadDataFound        = null
             };
 
-            using var reader = new StreamReader(filePath);
+            using var reader = new StreamReader(csvStream, leaveOpen: true);
             using var csv    = new CsvReader(reader, config);
             records = csv.GetRecords<CsvAccountRecord>().ToList();
         }
