@@ -37,19 +37,18 @@
 <div class="card mb-4 shadow-sm">
     <div class="card-header fw-semibold">⬆ Import CSV</div>
     <div class="card-body">
-        <form asp-action="Import" method="post">
+        <form asp-action="Import" method="post" enctype="multipart/form-data">
             <div class="mb-3">
-                <label for="csvFilePath" class="form-label fw-semibold">CSV File Path</label>
-                <input type="text"
-                       id="csvFilePath"
-                       name="csvFilePath"
-                       class="form-control"
-                       value="@ViewBag.DefaultCsvPath"
-                       placeholder="e.g. C:\data\accounts.csv"
-                       required />
-                <div class="form-text">Enter the full or relative path to the CSV file on the server.</div>
+                <label for="csvFile" class="form-label fw-semibold">CSV file</label>
+                <input type="file" id="csvFile" name="csvFile" class="form-control" accept=".csv,text/csv" />
+                <div class="form-text">Columns: <code>Account Name</code>, <code>Email</code>, <code>Contact</code> (up to 5 MB).</div>
             </div>
-            <button type="submit" class="btn btn-primary">⬆ Run Import</button>
+            <button type="submit" class="btn btn-primary">⬆ Upload &amp; import</button>
+            @if (!string.IsNullOrEmpty(ViewBag.DefaultCsvPath as string))
+            {
+                <button type="submit" name="useSampleFile" value="true" class="btn btn-outline-secondary ms-2"
+                        title="@ViewBag.DefaultCsvPath">Import sample data</button>
+            }
         </form>
     </div>
 </div>
