@@ -4,26 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] | Account Manager</title>
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="brand" href="/Account">Account Manager</a>
-            <nav>
-                <a href="/Account">📋 Accounts</a>
-                <a href="/Account/Find">🔍 Find</a>
-                <a href="/Account/Logs">📄 Logs</a>
-            </nav>
-        </div>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <header>
+        <nav class="navbar navbar-expand navbar-dark bg-dark shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" href="/Account">Account Manager</a>
+                <div class="navbar-nav">
+                    <a class="nav-link" href="/Account">📋 Accounts</a>
+                    <a class="nav-link" href="/Account/Find">🔍 Find</a>
+                    <a class="nav-link" href="/Account/Logs">📄 Logs</a>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <main class="container">
+    <main class="container py-4 flex-grow-1">
         @RenderBody()
     </main>
 
-    <footer class="site-footer">
-        <span>Account Manager</span>
+    <footer class="border-top bg-white py-3 text-center text-muted small">
+        Account Manager
     </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
